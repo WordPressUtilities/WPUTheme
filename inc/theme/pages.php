@@ -31,6 +31,9 @@ function wputh_setup_pages_site($pages) {
         if (!isset($page['disable_deletion'])) {
             $pages[$id]['disable_deletion'] = false;
         }
+        if (!isset($page['disable_unpublishing'])) {
+            $pages[$id]['disable_unpublishing'] = false;
+        }
         if (!isset($page['disable_pll_lang_selector'])) {
             $pages[$id]['disable_pll_lang_selector'] = false;
         }
@@ -395,6 +398,21 @@ function wputh_pre_trash_delete_callback($act, $post) {
     return $act;
 }
 
+// Prevent unpublishing a specific page (trash is handled by disable_deletion)
+add_filter('wp_insert_post_data', 'wputh_prevent_unpublishing_callback', 10, 2);
+function wputh_prevent_unpublishing_callback($data, $postarr) {
+    if (empty($postarr['ID']) || in_array($data['post_status'], array('publish', 'trash'))) {
+        return $data;
+    }
+    if (get_post_status($postarr['ID']) !== 'publish') {
+        return $data;
+    }
+    if (in_array((int) $postarr['ID'], wputh_pages_get_protected_pages_ids('disable_unpublishing'))) {
+        $data['post_status'] = 'publish';
+    }
+    return $data;
+}
+
 add_filter('page_row_actions', function ($actions, $post) {
     $protected_pages_ids = wputh_pages_get_protected_pages_ids();
     if (in_array((int) $post->ID, $protected_pages_ids)) {
@@ -412,6 +430,9 @@ add_action('admin_head', function () {
     $protected_pages_ids = wputh_pages_get_protected_pages_ids();
     if (in_array($post_id, $protected_pages_ids)) {
         echo '<style>#delete-action { display:none; }</style>';
+    }
+    if (get_post_status($post_id) === 'publish' && in_array($post_id, wputh_pages_get_protected_pages_ids('disable_unpublishing'))) {
+        echo '<style>.misc-pub-post-status, .misc-pub-visibility { pointer-events:none; } .edit-post-status, .edit-visibility { display:none!important; }</style>';
     }
     $protected_pages_ids = wputh_pages_get_protected_pages_ids('disable_pll_lang_selector');
     if (in_array($post_id, $protected_pages_ids)) {
