@@ -1,0 +1,352 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: WPUtilities\n"
+"POT-Creation-Date: 2026-11-26 15:30+0100\n"
+"PO-Revision-Date: \n"
+"Last-Translator: Darklg <darklg.blog@gmail.com>\n"
+"Language-Team: \n"
+"Language: de_DE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Poedit 3.10\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+"X-Poedit-Basepath: .\n"
+"X-Poedit-KeywordsList: __;_e;_x:1,2c;_n:1,2;esc_attr__\n"
+"X-Poedit-SearchPath-0: ../../.\n"
+
+#: ../.././404.php:7 ../.././inc/theme/breadcrumbs.php:138
+msgid "404 Error"
+msgstr "Fehler 404"
+
+#: ../.././404.php:8
+msgid "Sorry, but this page doesn&rsquo;t exists."
+msgstr "Diese Seite existiert leider nicht."
+
+#: ../.././404.php:9
+msgid "Back to the homepage"
+msgstr "Zurück zur Startseite"
+
+#: ../.././functions.php:39
+msgid "Main menu"
+msgstr "Hauptmenü"
+
+#: ../.././functions.php:53
+msgid "Default Sidebar"
+msgstr "Standard-Seitenleiste"
+
+#: ../.././functions.php:55
+msgid "Default theme sidebar"
+msgstr "Standard-Seitenleiste des Themes"
+
+#: ../.././inc/assets/scripts.php:21
+msgid "Go to slide {{index}}"
+msgstr "Zu Folie {{index}} wechseln"
+
+#: ../.././inc/assets/scripts.php:22
+msgid "This is the first slide"
+msgstr "Dies ist die erste Folie"
+
+#: ../.././inc/assets/scripts.php:23
+msgid "This is the last slide"
+msgstr "Dies ist die letzte Folie"
+
+#: ../.././inc/assets/scripts.php:24
+msgid "Previous slide"
+msgstr "Vorherige Folie"
+
+#: ../.././inc/assets/scripts.php:25
+msgid "Next slide"
+msgstr "Nächste Folie"
+
+#: ../.././inc/assets/scripts.php:44
+msgid "Copied !"
+msgstr "Kopiert!"
+
+#: ../.././inc/plugins/wpu-options.php:13
+msgid "Contacts"
+msgstr "Kontakte"
+
+#: ../.././inc/plugins/wpu-options.php:16
+msgid "Social networks"
+msgstr "Soziale Netzwerke"
+
+#: ../.././inc/plugins/wpu-options.php:20
+msgid "Pages IDs"
+msgstr "Seiten-IDs"
+
+#: ../.././inc/plugins/wpu-options.php:34
+msgid "Email address"
+msgstr "E-Mail-Adresse"
+
+#: ../.././inc/theme/breadcrumbs.php:25
+msgid "Home"
+msgstr "Startseite"
+
+#: ../.././inc/theme/breadcrumbs.php:146
+#, php-format
+msgid "Search results for \"%s\""
+msgstr "Suchergebnisse für „%s“"
+
+#: ../.././inc/theme/customize.php:23
+msgid "Link Color"
+msgstr "Linkfarbe"
+
+#: ../.././inc/theme/customize.php:30
+msgid "Link Color :hover"
+msgstr "Linkfarbe :hover"
+
+#: ../.././inc/theme/customize.php:37
+msgid "Background image site"
+msgstr "Hintergrundbild der Website"
+
+#: ../.././inc/theme/customize.php:44
+msgid "Title align"
+msgstr "Titelausrichtung"
+
+#: ../.././inc/theme/customize.php:51
+msgid "Title size"
+msgstr "Titelgröße"
+
+#: ../.././inc/theme/default-items.php:115
+msgid "Skip to main content"
+msgstr "Zum Hauptinhalt springen"
+
+#: ../.././inc/theme/default-items.php:211
+msgid "Toggle navigation"
+msgstr "Navigation ein-/ausblenden"
+
+#: ../.././inc/theme/default-items.php:300
+msgid "Next page"
+msgstr "Nächste Seite"
+
+#: ../.././inc/theme/pages.php:230 ../.././inc/theme/pages.php:308
+msgid "Privacy Policy"
+msgstr "Datenschutzerklärung"
+
+#: ../.././inc/theme/pages.php:285
+msgid "All pages"
+msgstr "Alle Seiten"
+
+#: ../.././inc/theme/pages.php:332
+msgid "All templates"
+msgstr "Alle Vorlagen"
+
+#: ../.././inc/theme/pages.php:396
+msgid "This page is protected and cannot be moved to trash or deleted."
+msgstr ""
+"Diese Seite ist geschützt und kann weder in den Papierkorb verschoben noch "
+"gelöscht werden."
+
+#: ../.././inc/theme/shortcodes.php:188
+msgid "View more"
+msgstr "Mehr anzeigen"
+
+#: ../.././inc/theme/shortcodes.php:189
+msgid "View less"
+msgstr "Weniger anzeigen"
+
+#: ../.././inc/theme/templates.php:10
+msgid "Gallery"
+msgstr "Galerie"
+
+#: ../.././inc/theme/templates.php:24
+msgid "Order by"
+msgstr "Sortieren nach"
+
+#: ../.././inc/theme/templates.php:34
+msgid "Order"
+msgstr "Reihenfolge"
+
+#: ../.././inc/theme/templates.php:43
+msgid "Background"
+msgstr "Hintergrund"
+
+#: ../.././inc/theme/utilities/comments.php:23
+msgid "<strong>no</strong> comments"
+msgstr "<strong>keine</strong> Kommentare"
+
+#: ../.././inc/theme/utilities/comments.php:26
+msgid "<strong>1</strong> comment"
+msgstr "<strong>1</strong> Kommentar"
+
+#: ../.././inc/theme/utilities/comments.php:29
+#, php-format
+msgid "<strong>%s</strong> comments"
+msgstr "<strong>%s</strong> Kommentare"
+
+#: ../.././inc/theme/utilities/comments.php:32
+msgid "Comments are closed"
+msgstr "Die Kommentare sind geschlossen"
+
+#: ../.././inc/theme/utilities/content-helpers.php:201
+msgid "d F Y"
+msgstr "d. F Y"
+
+#: ../.././inc/theme/utilities/content-helpers.php:202
+msgid "d F"
+msgstr "d. F"
+
+#: ../.././inc/theme/utilities/content-helpers.php:218
+msgid "d"
+msgstr "d"
+
+#: ../.././inc/theme/utilities/content-helpers.php:229
+#, php-format
+msgid "From %s to %s"
+msgstr "Vom %s bis %s"
+
+#: ../.././inc/theme/utilities/page-news.php:17
+msgid "View all"
+msgstr "Alle anzeigen"
+
+#: ../.././inc/theme/utilities/posts.php:18
+msgid "Sorry, no search results for this query."
+msgstr "Leider keine Suchergebnisse für diese Anfrage."
+
+#: ../.././inc/theme/utilities/search.php:40
+#, php-format
+msgid "No %s"
+msgstr ""
+
+#: ../.././inc/theme/utilities/search.php:112
+msgid "Load more"
+msgstr "Weiterlesen"
+
+#: ../.././inc/theme/utilities/share.php:109
+msgid "Copy link"
+msgstr "Link kopieren"
+
+#: ../.././inc/theme/utilities/share.php:117
+msgid "Print"
+msgstr "Drucken"
+
+#: ../.././inc/theme/utilities/share.php:125
+msgid "Share link"
+msgstr "Link teilen"
+
+#: ../.././inc/theme/utilities/social.php:43
+#, php-format
+msgid "%s: Follow %s (open in new window)"
+msgstr "%s: %s folgen (öffnet in neuem Fenster)"
+
+#: ../.././loop-small.php:15
+msgid "Read more"
+msgstr "Weiterlesen"
+
+#: ../.././loop.php:7
+msgid "F j, Y"
+msgstr "j. F Y"
+
+#: ../.././loop.php:9 ../.././tpl/loops/header-loop-small.php:8
+msgid "By"
+msgstr "Von"
+
+#: ../.././loop.php:13
+msgid "Tags:"
+msgstr "Schlagwörter:"
+
+#: ../.././page-templates/page-downloads.php:29
+msgid "Size:"
+msgstr "Größe:"
+
+#: ../.././page-templates/page-forgottenpassword.php:14
+msgid "Check your email for the confirmation link."
+msgstr "Prüfen Sie Ihre E-Mails auf den Bestätigungslink."
+
+#: ../.././page-templates/page-forgottenpassword.php:29
+msgid "Username or Email Address"
+msgstr "Benutzername oder E-Mail-Adresse"
+
+#: ../.././search.php:5
+msgid "<strong>no</strong> search results"
+msgstr "<strong>keine</strong> Suchergebnisse"
+
+#: ../.././search.php:7
+msgid "<strong>1</strong> search result"
+msgstr "<strong>1</strong> Suchergebnis"
+
+#: ../.././search.php:10
+#, php-format
+msgid "<strong>%s</strong> search result"
+msgstr "<strong>%s</strong> Suchergebnisse"
+
+#: ../.././search.php:15
+#, php-format
+msgid "%s for &ldquo;%s&rdquo;"
+msgstr "%s für &bdquo;%s&ldquo;"
+
+#: ../.././tpl/footer/copyright.php:5
+#, php-format
+msgid "A %s site using %s"
+msgstr "Eine %s-Website mit %s"
+
+#: ../.././tpl/header/searchform.php:8
+msgid "Search for:"
+msgstr "Suche nach:"
+
+#: ../.././tpl/header/searchform.php:9
+msgid "Enter your keywords..."
+msgstr "Suchbegriffe eingeben..."
+
+#: ../.././tpl/header/searchform.php:9
+msgid "Search by keywords"
+msgstr "Nach Stichwörtern suchen"
+
+#: ../.././tpl/header/searchform.php:10
+#, php-format
+msgid "Search on %s"
+msgstr "Suche auf %s"
+
+#: ../.././tpl/header/searchform.php:10
+msgid "Search"
+msgstr "Suche"
+
+#: ../.././tpl/header/user-toolbar.php:4
+msgid "Logout"
+msgstr "Abmelden"
+
+#: ../.././tpl/header/user-toolbar.php:7
+msgid "Log in"
+msgstr "Anmelden"
+
+#: ../.././tpl/loops/share.php:2
+msgid "Share this post"
+msgstr "Diesen Beitrag teilen"
+
+#: ../.././tpl/paginate.php:26
+msgid "« Previous"
+msgstr "« Zurück"
+
+#: ../.././tpl/paginate.php:29
+msgid "Next »"
+msgstr "Weiter »"
+
+#: ../.././tpl/widgets/widget_post_categories.php:24
+msgid "Number of posts:"
+msgstr "Anzahl der Beiträge:"
+
+#: ../.././tpl/widgets/widget_post_categories.php:27
+msgid "Category:"
+msgstr "Kategorie:"
+
+#: ../.././tpl/widgets/widget_push.php:27
+msgid "Title"
+msgstr "Titel"
+
+#: ../.././tpl/widgets/widget_push.php:33
+msgid "Title:"
+msgstr "Titel:"
+
+#: ../.././tpl/widgets/widget_push.php:37
+msgid "Link:"
+msgstr "Link:"
+
+#: ../.././tpl/widgets/widget_push.php:41
+msgid "Target:"
+msgstr "Ziel:"
+
+#: ../.././tpl/widgets/widget_push.php:49
+msgid "Select an Image"
+msgstr "Bild auswählen"

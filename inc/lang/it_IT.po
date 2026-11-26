@@ -164,7 +164,7 @@ msgstr "Sfondo"
 
 #: ../.././inc/theme/utilities/comments.php:23
 msgid "<strong>no</strong> comments"
-msgstr "<strong>nessun</strong> comment"
+msgstr "<strong>nessun</strong> commento"
 
 #: ../.././inc/theme/utilities/comments.php:26
 msgid "<strong>1</strong> comment"
@@ -315,7 +315,7 @@ msgstr "Prossimo »"
 
 #: ../.././tpl/widgets/widget_post_categories.php:24
 msgid "Number of posts:"
-msgstr "﻿Numero di aticoli:"
+msgstr "Numero di articoli:"
 
 #: ../.././tpl/widgets/widget_post_categories.php:27
 msgid "Category:"

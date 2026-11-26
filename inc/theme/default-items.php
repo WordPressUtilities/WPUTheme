@@ -129,7 +129,15 @@ if (apply_filters('wputheme_display_title', true)):
     add_action('wputheme_header_banner', 'wputh_display_title');
 endif;
 if (!function_exists('wputh_display_title')) {
-    function wputh_display_title($main_tag = '', $main_tag_classname = '') {
+    function wputh_display_title($main_tag = '', $main_tag_classname = '', $args = array()) {
+
+        if (!is_array($args)) {
+            $args = array();
+        }
+        $args = wp_parse_args($args, array(
+            'name_sr_only' => false
+        ));
+
         /* Main tag */
         $main_tag = $main_tag ? $main_tag : (is_home() || is_front_page() ? 'h1' : 'div');
         $main_tag = apply_filters('wputh_display_title__main_tag', $main_tag);
@@ -150,10 +158,17 @@ if (!function_exists('wputh_display_title')) {
             $main_logo = get_header_image();
         }
         if ($main_logo) {
-            $title_content = '<img src="' . esc_url($main_logo) . '" fetchpriority="high" alt="' . esc_attr($title_content) . '" />';
+            $sr_only = $args['name_sr_only'];
+            $img = '<img src="' . esc_url($main_logo) . '" fetchpriority="high" alt="' . ($sr_only ? '' : esc_attr($title_content)) . '" />';
+            if ($sr_only) {
+                $img .= '<span class="sr-only">' . $title_content . '</span>';
+                $main_tag_classname .= ' has-sr-only';
+            }
+            $title_content = $img;
             $main_tag_classname .= ' main-logo';
         }
-        $title_content = apply_filters('wputh_display_title__title_content__before_display', $title_content);
+        $title_content = apply_filters('wputh_display_title__title_content__before_display', $title_content, $args);
+
         /* Print HTML */
         echo '<' . $main_tag . ' translate="no" class="' . $main_tag_classname . '"><a href="' . esc_url($title_url) . '">' . $title_content . '</a></' . $main_tag . '>';
     }
