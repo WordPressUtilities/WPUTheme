@@ -1,6 +1,8 @@
 WPUTheme
 =================
 
+[![PHP workflow](https://github.com/WordPressUtilities/WPUTheme/actions/workflows/php.yml/badge.svg 'PHP workflow')](https://github.com/WordPressUtilities/WPUTheme/actions)
+
 WPUTheme is a responsive FrameWork theme for WordPress.
 You should use it with its plugins & mu-plugins, for an optimal experience !
 

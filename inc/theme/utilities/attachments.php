@@ -205,6 +205,7 @@ function wputh_get_svg_src($image_path) {
         /* Remove scripts */
         $image_src = preg_replace('/<script(.*?)>(.*?)<\/script>/is', '', $image_src);
         $image_src = str_replace('onload=', 'data-onload=', $image_src);
+        $image_src = str_replace('onerror=', 'data-onerror=', $image_src);
         $image_src = str_replace('javascript:', 'data-javascript:', $image_src);
 
     }

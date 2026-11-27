@@ -64,7 +64,7 @@ function array_to_html_table($array = array(), $columns = array()) {
  * @return string         HTML List
  */
 function array_to_html_list($array = array()) {
-    return '<ul>' . implode('</li><li>', $array) . '</ul>';
+    return '<ul><li>' . implode('</li><li>', $array) . '</li></ul>';
 }
 
 /**
