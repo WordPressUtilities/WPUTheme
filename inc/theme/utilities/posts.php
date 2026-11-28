@@ -200,6 +200,12 @@ function wputh_get_adjacents_posts($post_type, $post_id = false) {
     ));
 
     $current_post_key = array_search($post_id, $all_posts);
+    if ($current_post_key === false) {
+        return array(
+            'prev' => false,
+            'next' => false
+        );
+    }
 
     $previous_post = false;
     if ($current_post_key > 0) {

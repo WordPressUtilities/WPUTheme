@@ -22,6 +22,9 @@ function wputh_get_share_methods($item, $title = false, $permalink = false, $ima
     if (is_object($item) && isset($item->term_id)) {
         $_title = $item->name;
         $_permalink = get_term_link($item);
+        if (is_wp_error($_permalink)) {
+            return array();
+        }
     }
 
     /* Title */
@@ -166,12 +169,12 @@ function wputh_get_share_methods__list_html($post = false, $list_type = 'text', 
         if ($_id == 'sharesheet') {
             $attributes .= ' style="display:none;"';
         }
-        $html .= '<li data-share-method="' . $_id . '" ' . $attributes . '>';
+        $html .= '<li data-share-method="' . esc_attr($_id) . '" ' . $attributes . '>';
         $html .= '<a rel="noreferrer noopener" target="_blank"';
         foreach ($_method['attributes'] as $key => $var) {
             $html .= ' ' . $key . '="' . esc_attr($var) . '"';
         }
-        $html .= ' href="' . $_method['url'] . '" class="' . $_id . '">';
+        $html .= ' href="' . esc_url($_method['url'], array_merge(wp_allowed_protocols(), array('whatsapp'))) . '" class="' . esc_attr($_id) . '">';
         switch ($list_type) {
         case 'custom':
             $html .= str_replace('%s', $_id, $template);
@@ -181,7 +184,7 @@ function wputh_get_share_methods__list_html($post = false, $list_type = 'text', 
             $html .= '<i aria-hidden="true" class="icon icon_' . esc_attr($_icon_id) . '"></i>';
             break;
         default:
-            $html .= $_method['name'];
+            $html .= esc_html($_method['name']);
         }
         $html .= '</a>';
         $html .= '</li>';

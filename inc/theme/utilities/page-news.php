@@ -58,8 +58,13 @@ function wputh_get_term_switcher($args = array()) {
             $is_active = true;
         }
 
+        $term_link = get_term_link($term);
+        if (is_wp_error($term_link)) {
+            continue;
+        }
+
         $filter_html .= '<li class="' . esc_attr($args['classname_item']) . ' ' . ($is_active ? esc_attr($args['classname_item_current']) : '') . '">';
-        $filter_html .= '<a class="' . esc_attr($args['classname_link']) . ' ' . ($is_active ? esc_attr($args['classname_current']) : '') . '" href="' . get_term_link($term) . '"><span>' . esc_html($term->name) . '</span></a>';
+        $filter_html .= '<a class="' . esc_attr($args['classname_link']) . ' ' . ($is_active ? esc_attr($args['classname_current']) : '') . '" href="' . esc_url($term_link) . '"><span>' . esc_html($term->name) . '</span></a>';
         $filter_html .= '</li>';
     }
 

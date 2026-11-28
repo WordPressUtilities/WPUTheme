@@ -22,6 +22,12 @@ function wputh_get_oembed_infos($url) {
     $cache_id = 'wputh_oembed_cache_' . md5($url);
 
     $infos = $wputheme_wpubasefilecache->get_cache($cache_id, $cache_duration);
+
+    /* Retry a failed fetch after an hour */
+    if (is_array($infos) && (!isset($infos['failed']) || $infos['failed'] < time() - HOUR_IN_SECONDS)) {
+        $infos = false;
+    }
+
     if ($infos === false) {
         require_once ABSPATH . WPINC . '/class-wp-oembed.php';
         $oembed = new WP_oEmbed();
@@ -32,10 +38,10 @@ function wputh_get_oembed_infos($url) {
         /* Load biggest available thumbnail */
         $infos = wputh_get_oembed_infos__big_thumbnail($infos);
 
-        $wputheme_wpubasefilecache->set_cache($cache_id, $infos);
+        $wputheme_wpubasefilecache->set_cache($cache_id, is_object($infos) ? $infos : array('failed' => time()));
     }
 
-    return $infos;
+    return is_object($infos) ? $infos : false;
 
 }
 
@@ -52,7 +58,9 @@ function wputh_get_oembed_infos__big_thumbnail($infos) {
         );
         foreach ($resolution as $k) {
             $big_thumbnail = str_replace('hqdefault', $k, $infos->thumbnail_url);
-            $big_thumbnail_resp_code = wp_remote_retrieve_response_code(wp_remote_head($big_thumbnail));
+            $big_thumbnail_resp_code = wp_remote_retrieve_response_code(wp_remote_head($big_thumbnail, array(
+                'timeout' => 3
+            )));
             if ($big_thumbnail_resp_code == 200) {
                 $infos->thumbnail_url = $big_thumbnail;
                 break;

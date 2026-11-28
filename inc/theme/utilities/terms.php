@@ -82,7 +82,7 @@ function wputh_search_terms__like($args) {
         $new_args = $args;
         $new_args[$arg_id] = $name;
         $t = get_terms($new_args);
-        if (!empty($t) && $t) {
+        if (!is_wp_error($t) && $t) {
             $terms_results[] = $t;
         }
     }

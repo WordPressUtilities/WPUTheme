@@ -91,12 +91,17 @@ add_action('wp', function () {
     if (!isset($_GET['s'], $_GET['search_ajax_pt'], $_GET['search_ajax_paged'])) {
         return;
     }
-    $post_types = apply_filters('wputheme_search_post_types', array());
-    if (!is_numeric($_GET['search_ajax_paged']) || !array_key_exists($_GET['search_ajax_pt'], $post_types)) {
+    if (!is_string($_GET['search_ajax_pt']) || !is_string($_GET['search_ajax_paged'])) {
         return;
     }
-    echo wputheme_search_get_post_type_content($_GET['search_ajax_pt'], $post_types[$_GET['search_ajax_pt']], array(
-        'paged' => $_GET['search_ajax_paged']
+    $post_types = apply_filters('wputheme_search_post_types', array());
+    $post_type = sanitize_key(wp_unslash($_GET['search_ajax_pt']));
+    $paged = absint($_GET['search_ajax_paged']);
+    if (!$paged || !array_key_exists($post_type, $post_types)) {
+        return;
+    }
+    echo wputheme_search_get_post_type_content($post_type, $post_types[$post_type], array(
+        'paged' => $paged
     ));
     die;
 });

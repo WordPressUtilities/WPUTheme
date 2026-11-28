@@ -23,8 +23,10 @@ function wputh_get_cached_metas($url) {
     }
 
     /* Invalid response */
-    $response = wp_remote_get($url);
-    if (!$response) {
+    $response = wp_remote_get($url, array(
+        'timeout' => 5
+    ));
+    if (is_wp_error($response) || wp_remote_retrieve_response_code($response) != 200) {
         return array();
     }
 
@@ -103,7 +105,7 @@ function wputh_cache_get_external_file($url, $args = array()) {
         require_once ABSPATH . 'wp-admin/includes/file.php';
     }
 
-    $tmp_file = download_url($url);
+    $tmp_file = download_url($url, 10);
     if (!is_wp_error($tmp_file)) {
         copy($tmp_file, $file_path);
         @unlink($tmp_file);

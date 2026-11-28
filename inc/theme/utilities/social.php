@@ -38,19 +38,19 @@ function wputh_get_social_links_html($wrapper_classname = 'header__social', $dis
     if (!$wpu_social_links) {
         return '';
     }
-    $html = '<ul class="wputh-social-links ' . $wrapper_classname . '">';
+    $html = '<ul class="wputh-social-links ' . esc_attr($wrapper_classname) . '">';
     foreach ($wpu_social_links as $id => $link) {
-        $html .= '<li><a rel="me noreferrer noopener" href="' . $link['url'] . '" class="' . $id . '" title="' . sprintf(__('%s: Follow %s (open in new window)', 'wputh'), $link['name'], get_bloginfo('name')) . '" target="_blank">';
+        $html .= '<li><a rel="me noreferrer noopener" href="' . esc_url($link['url']) . '" class="' . esc_attr($id) . '" title="' . esc_attr(sprintf(__('%s: Follow %s (open in new window)', 'wputh'), $link['name'], get_bloginfo('name'))) . '" target="_blank">';
         switch ($display_type) {
         case 'custom':
             $html .= str_replace('%s', $id, $template);
             break;
         case 'icon':
             $icon_classname = apply_filters('wputheme_social_links_icon_classname', 'icon icon_' . $id, $id, $link);
-            $html .= '<i aria-hidden="true" class="' . esc_attr($icon_classname) . '"><span class="screen-reader-text">' . $link['name'] . '</span></i>';
+            $html .= '<i aria-hidden="true" class="' . esc_attr($icon_classname) . '"><span class="screen-reader-text">' . esc_html($link['name']) . '</span></i>';
             break;
         default:
-            $html .= $link['name'];
+            $html .= esc_html($link['name']);
         }
         $html .= '</a></li>';
     }

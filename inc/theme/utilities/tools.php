@@ -72,6 +72,9 @@ function wputh_get_reading_time($post_id = null) {
         $post_id = get_the_ID();
     }
     $_post = get_post($post_id);
+    if (!$_post) {
+        return 1;
+    }
     $content = wp_strip_all_tags($_post->post_content);
     $word_count = str_word_count(strip_tags($content));
     $reading_time = ceil($word_count / apply_filters('wputh_get_reading_time__words_per_minute', 180));

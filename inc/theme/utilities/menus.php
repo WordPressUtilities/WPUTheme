@@ -118,7 +118,7 @@ function wputh_get_menu_items($menu_id, $args = array()) {
         return array();
     }
     $menu_obj = get_term($theme_locations[$menu_id]);
-    if (!$menu_obj) {
+    if (!$menu_obj || is_wp_error($menu_obj)) {
         return array();
     }
     if (!isset($args['depth'])) {

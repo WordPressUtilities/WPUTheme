@@ -96,10 +96,11 @@ function wputh_get_breadcrumbs($elements_ariane = array()) {
         $parent_tax = apply_filters('wputh_get_breadcrumbs__before_singular__parent_tax', false, get_post_type());
         if ($parent_tax) {
             $parent_terms = get_the_terms(get_the_ID(), $parent_tax);
-            if (is_array($parent_terms) && isset($parent_terms[0])) {
+            $parent_term_link = is_array($parent_terms) && isset($parent_terms[0]) ? get_term_link($parent_terms[0]) : false;
+            if ($parent_term_link && !is_wp_error($parent_term_link)) {
                 $elements_ariane['parent-term--' . $parent_terms[0]->term_id] = array(
                     'name' => $parent_terms[0]->name,
-                    'link' => get_term_link($parent_terms[0]),
+                    'link' => $parent_term_link,
                     'last' => false
                 );
             }
@@ -164,11 +165,14 @@ function wputh_breadcrumbs_set_parent_categories($elements_ariane, $term) {
             'include' => $cat_tmp,
             'taxonomy' => $term->taxonomy
         ));
-        if (isset($category_parent[0])) {
-            $parents_categories['parent-category-' . $cat_tmp] = array(
-                'name' => $category_parent[0]->name,
-                'link' => get_term_link($category_parent[0])
-            );
+        if (!is_wp_error($category_parent) && isset($category_parent[0])) {
+            $category_parent_link = get_term_link($category_parent[0]);
+            if (!is_wp_error($category_parent_link)) {
+                $parents_categories['parent-category-' . $cat_tmp] = array(
+                    'name' => $category_parent[0]->name,
+                    'link' => $category_parent_link
+                );
+            }
             $cat_tmp = $category_parent[0]->parent;
         } else {
             $cat_tmp = 0;
@@ -212,7 +216,7 @@ function wputh_get_breadcrumbs_html($elements_ariane, $args = array()) {
         $html .= '<' . esc_html($args['tagname_item']) . ' ' . ($last && !$has_link ? 'aria-current="page" ' : '') . ' itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">';
         $element_name = '<span itemprop="name">' . $element['name'] . '</span>';
         if ($has_link) {
-            $html .= '<a ' . $itemAttributes . ' href="' . $element['link'] . '">' . $element_name . '</a>';
+            $html .= '<a ' . $itemAttributes . ' href="' . esc_url($element['link']) . '">' . $element_name . '</a>';
         } else {
             $html .= '<strong ' . $itemAttributes . '>' . $element_name . '</strong>';
         }

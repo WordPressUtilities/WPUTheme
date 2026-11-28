@@ -31,7 +31,7 @@ add_shortcode('columns', 'wputh_columns_shortcode');
 function wputh_googlemap_shortcode($atts, $content = null) {
     $width = isset($atts['width']) ? $atts['width'] : 640;
     $height = isset($atts['height']) ? $atts['height'] : 480;
-    return '<iframe width="' . esc_attr(absint($width)) . '" height="' . esc_attr(absint($height)) . '" src="//maps.google.com/maps?q=' . urlencode($content) . '&output=embed"></iframe>';
+    return '<iframe width="' . esc_attr(absint($width)) . '" height="' . esc_attr(absint($height)) . '" src="' . esc_url('https://maps.google.com/maps?q=' . urlencode($content) . '&output=embed') . '"></iframe>';
 }
 add_shortcode("googlemap", "wputh_googlemap_shortcode");
 
