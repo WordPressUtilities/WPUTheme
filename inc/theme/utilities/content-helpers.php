@@ -46,10 +46,10 @@ function array_to_html_table($array = array(), $columns = array()) {
             $data = '';
             if (is_array($cell)) {
                 $content = isset($cell['content']) ? $cell['content'] : implode('', $cell);
-                $data = isset($cell['value']) ? 'data-value="' . $cell['value'] . '"' : '';
+                $data = isset($cell['value']) ? 'data-value="' . esc_attr($cell['value']) . '"' : '';
             }
 
-            $html .= '<td class="col-' . $id . '" ' . $data . '>' . $content . '</td>';
+            $html .= '<td class="col-' . sanitize_html_class($id) . '" ' . $data . '>' . $content . '</td>';
         }
         $html .= '</tr>';
 
@@ -114,7 +114,8 @@ function wputh_url_to_link($url, $options = array()) {
     }
 
     /* Empty or invalid URL */
-    if (empty($url) || filter_var($url, FILTER_VALIDATE_URL) === false) {
+    $safe_url = esc_url($url, array('http', 'https'));
+    if (empty($url) || filter_var($url, FILTER_VALIDATE_URL) === false || !$safe_url) {
         return '';
     }
 
@@ -130,7 +131,7 @@ function wputh_url_to_link($url, $options = array()) {
         $target = ' target="_blank"';
     }
 
-    return '<a' . $target . ' href="' . $url . '">' . esc_html($link_text) . '</a>';
+    return '<a' . $target . ' href="' . $safe_url . '">' . esc_html($link_text) . '</a>';
 
 }
 
@@ -141,7 +142,7 @@ function wputh_url_to_link($url, $options = array()) {
 if (!function_exists('wputh_link')) {
     function wputh_link($page_id) {
         $wputh_link_classname = apply_filters('wputh_link_classname', (is_page($page_id) ? 'current' : ''));
-        return '<a class="' . $wputh_link_classname . '" href="' . get_permalink($page_id) . '">' . get_the_title($page_id) . '</a>';
+        return '<a class="' . esc_attr($wputh_link_classname) . '" href="' . esc_url(get_permalink($page_id)) . '">' . esc_html(get_the_title($page_id)) . '</a>';
     }
 }
 

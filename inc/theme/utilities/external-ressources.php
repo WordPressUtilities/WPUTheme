@@ -14,8 +14,8 @@ function wputh_get_cached_metas($url) {
 
     /* Valid metas */
     $cached_metas = $wputheme_wpubasefilecache->get_cache($cache_id, 0);
-    if (is_array($cached_metas)) {
-        return $cached_metas;
+    if (is_array($cached_metas) && !wputh_cache_failure_can_retry($cached_metas)) {
+        return isset($cached_metas['failed']) ? array() : $cached_metas;
     }
 
     if (!class_exists('DOMDocument')) {
@@ -27,6 +27,7 @@ function wputh_get_cached_metas($url) {
         'timeout' => 5
     ));
     if (is_wp_error($response) || wp_remote_retrieve_response_code($response) != 200) {
+        $wputheme_wpubasefilecache->set_cache($cache_id, wputh_cache_failure_get_next($cached_metas));
         return array();
     }
 
@@ -84,7 +85,7 @@ function wputh_cache_get_external_file($url, $args = array()) {
     }
 
     $upload_dir = wp_upload_dir();
-    $filename = md5($url) . '.' . str_replace('.', '', $extension);
+    $filename = md5($url) . '.' . str_replace('.', '', $args['ext']);
     $tmp_dir = $upload_dir['basedir'] . '/wputheme/';
     $tmp_url = $upload_dir['baseurl'] . '/wputheme/';
     $file_path = $tmp_dir . $filename;

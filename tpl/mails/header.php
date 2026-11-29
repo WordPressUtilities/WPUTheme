@@ -1,5 +1,5 @@
 <!DOCTYPE HTML>
-<html lang="fr-FR">
+<html lang="<?php echo esc_attr(get_bloginfo('language')); ?>">
 <head>
 <style type="text/css">
 .ReadMsgBody {width: 100%;}

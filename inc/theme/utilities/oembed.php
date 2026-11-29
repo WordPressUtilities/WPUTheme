@@ -21,25 +21,24 @@ function wputh_get_oembed_infos($url) {
     $cache_duration = WEEK_IN_SECONDS;
     $cache_id = 'wputh_oembed_cache_' . md5($url);
 
-    $infos = $wputheme_wpubasefilecache->get_cache($cache_id, $cache_duration);
-
-    /* Retry a failed fetch after an hour */
-    if (is_array($infos) && (!isset($infos['failed']) || $infos['failed'] < time() - HOUR_IN_SECONDS)) {
-        $infos = false;
+    $cached_infos = $wputheme_wpubasefilecache->get_cache($cache_id, $cache_duration);
+    if (is_object($cached_infos)) {
+        return $cached_infos;
+    }
+    if (isset($cached_infos['failed']) && !wputh_cache_failure_can_retry($cached_infos)) {
+        return false;
     }
 
-    if ($infos === false) {
-        require_once ABSPATH . WPINC . '/class-wp-oembed.php';
-        $oembed = new WP_oEmbed();
-        $url = esc_url_raw($url);
-        $provider = $oembed->get_provider($url);
-        $infos = $oembed->fetch($provider, $url);
+    require_once ABSPATH . WPINC . '/class-wp-oembed.php';
+    $oembed = new WP_oEmbed();
+    $url = esc_url_raw($url);
+    $provider = $oembed->get_provider($url);
+    $infos = $oembed->fetch($provider, $url);
 
-        /* Load biggest available thumbnail */
-        $infos = wputh_get_oembed_infos__big_thumbnail($infos);
+    /* Load biggest available thumbnail */
+    $infos = wputh_get_oembed_infos__big_thumbnail($infos);
 
-        $wputheme_wpubasefilecache->set_cache($cache_id, is_object($infos) ? $infos : array('failed' => time()));
-    }
+    $wputheme_wpubasefilecache->set_cache($cache_id, is_object($infos) ? $infos : wputh_cache_failure_get_next($cached_infos));
 
     return is_object($infos) ? $infos : false;
 

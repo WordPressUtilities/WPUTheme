@@ -4,25 +4,27 @@
   Functions
 ---------------------------------------------------------- */
 
-function get_pages_sitemap_child_of($post_type, $sitemap_pages = array(), $parent = 0) {
-    $content = '';
+if (!function_exists('get_pages_sitemap_child_of')) {
+    function get_pages_sitemap_child_of($post_type, $sitemap_pages = array(), $parent = 0) {
+        $content = '';
 
-    foreach ($sitemap_pages as $id => $sitemap_page) {
-        if ($sitemap_page['parent'] == $parent) {
-            $content .= '<li>';
-            if (!$sitemap_page['title']) {
-                $sitemap_page['title'] = $sitemap_page['permalink'];
+        foreach ($sitemap_pages as $id => $sitemap_page) {
+            if ($sitemap_page['parent'] == $parent) {
+                $content .= '<li>';
+                if (!$sitemap_page['title']) {
+                    $sitemap_page['title'] = $sitemap_page['permalink'];
+                }
+                $content .= '<a href="' . esc_url($sitemap_page['permalink']) . '">' . esc_html($sitemap_page['title']) . '</a>';
+                $content .= get_pages_sitemap_child_of($post_type, $sitemap_pages, $id);
+                $content .= '</li>';
             }
-            $content .= '<a href="' . esc_url($sitemap_page['permalink']) . '">' . esc_html($sitemap_page['title']) . '</a>';
-            $content .= get_pages_sitemap_child_of($post_type, $sitemap_pages, $id);
-            $content .= '</li>';
         }
-    }
 
-    if (!empty($content)) {
-        $content = '<ul class="level">' . $content . '</ul>';
+        if (!empty($content)) {
+            $content = '<ul class="level">' . $content . '</ul>';
+        }
+        return $content;
     }
-    return $content;
 }
 
 /* ----------------------------------------------------------
@@ -91,7 +93,7 @@ foreach ($post_types as $_post_type => $post_type_infos) {
     );
 
     if (!isset($post_type_infos['title']) || empty($post_type_infos['title'])) {
-        $post_type_infos['title'] = $post_type;
+        $post_type_infos['title'] = $_post_type;
         $post_type_infos_raw = get_post_type_object($_post_type);
         if (is_object($post_type_infos_raw) && !is_wp_error($post_type_infos_raw)) {
             $post_type_infos['title'] = $post_type_infos_raw->label;

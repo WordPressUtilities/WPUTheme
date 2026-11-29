@@ -93,7 +93,7 @@ function wputh_pages_site_setup() {
 
         /* Create page */
         $option_page = wp_insert_post($page);
-        if (is_numeric($option_page)) {
+        if ($option_page && !is_wp_error($option_page)) {
             update_option($id, $option_page);
             /* Add optional post metas */
             foreach ($page['wpu_post_metas'] as $_key => $_var) {

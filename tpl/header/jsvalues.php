@@ -4,7 +4,7 @@ if (!defined('WPUTH_PAGE_BODYCLASS')) {
 }
 /* Base values */
 $js_values_html_attributes = array(
-    'page_title' => addslashes(trim(wp_title('|', false))),
+    'page_title' => trim(wp_title('|', false)),
     'body_class' => WPUTH_PAGE_BODYCLASS
 );
 

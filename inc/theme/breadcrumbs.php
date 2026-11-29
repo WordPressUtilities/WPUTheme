@@ -1,9 +1,5 @@
 <?php
 
-if (function_exists('wputh_get_breadcrumbs')) {
-    return;
-}
-
 function wputh_get_breadcrumbs($elements_ariane = array()) {
 
     // Hide breadcrumbs if called on homepage

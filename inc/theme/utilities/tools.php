@@ -84,3 +84,24 @@ function wputh_get_reading_time($post_id = null) {
     }
     return $reading_time;
 }
+
+/* ----------------------------------------------------------
+  Remote fetch failures : retry once after an hour, then keep the failure for a week
+---------------------------------------------------------- */
+
+function wputh_cache_failure_get_next($cached) {
+    $attempts = isset($cached['failed_attempts']) ? $cached['failed_attempts'] : 0;
+    return array(
+        'failed' => time(),
+        'failed_attempts' => $attempts + 1
+    );
+}
+
+function wputh_cache_failure_can_retry($cached) {
+    if (!isset($cached['failed'])) {
+        return false;
+    }
+    $attempts = isset($cached['failed_attempts']) ? $cached['failed_attempts'] : 1;
+    $delay = $attempts < 2 ? HOUR_IN_SECONDS : WEEK_IN_SECONDS;
+    return $cached['failed'] < time() - $delay;
+}

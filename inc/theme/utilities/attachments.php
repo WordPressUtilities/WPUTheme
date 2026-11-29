@@ -81,7 +81,7 @@ function wputh_get_attachment_image_src($id, $format = 'thumbnail', $crop = fals
         $image = wp_get_image_editor(get_attached_file($id));
         $new_img_path = false;
         if (!is_wp_error($image)) {
-            if (isset($image_quality)) {
+            if ($image_quality) {
                 $image->set_quality($image_quality);
             }
             $image->resize($format[0], $format[1], $crop);

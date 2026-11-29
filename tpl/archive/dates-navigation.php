@@ -9,13 +9,13 @@ if (isset($_GET['reload']) && current_user_can('moderate_comments')) {
 if ( false === ( $results = get_transient( 'wputh_archive_posts_years_months' ) ) ) {
     global $wpdb;
     $results = $wpdb->get_results(
-        "SELECT DISTINCT CONCAT(YEAR(post_date_gmt),'-',MONTH(post_date_gmt)) as post_year_month
+        "SELECT DISTINCT CONCAT(YEAR(post_date),'-',MONTH(post_date)) as post_year_month
         FROM ".$wpdb->posts."
         WHERE 1=1
         AND post_status='publish'
         AND post_type='post'
-        ORDER BY post_date DESC"
-    );
+        ORDER BY post_year_month DESC"
+    ) ?: array();
     set_transient( 'wputh_archive_posts_years_months', $results, 1 * HOUR_IN_SECONDS );
 }
 

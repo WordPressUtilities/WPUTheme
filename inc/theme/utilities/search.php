@@ -95,7 +95,7 @@ add_action('wp', function () {
         return;
     }
     $post_types = apply_filters('wputheme_search_post_types', array());
-    $post_type = sanitize_key(wp_unslash($_GET['search_ajax_pt']));
+    $post_type = wp_unslash($_GET['search_ajax_pt']);
     $paged = absint($_GET['search_ajax_paged']);
     if (!$paged || !array_key_exists($post_type, $post_types)) {
         return;

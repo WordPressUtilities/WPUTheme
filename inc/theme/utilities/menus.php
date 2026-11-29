@@ -78,13 +78,14 @@ function wputh_default_menu($args = array()) {
         'posts_per_page' => 5
     ));
 
-    $menu = '<' . $args['container'] . ' class="' . $args['container_class'] . '">';
-    $menu .= '<ul ' . ($args['menu_id'] ? 'id="' . $args['menu_id'] . '"' : '') . ' class="' . $args['menu_class'] . '">';
+    $container = tag_escape($args['container']);
+    $menu = '<' . $container . ' class="' . esc_attr($args['container_class']) . '">';
+    $menu .= '<ul ' . ($args['menu_id'] ? 'id="' . esc_attr($args['menu_id']) . '"' : '') . ' class="' . esc_attr($args['menu_class']) . '">';
     foreach ($pages_site as $page) {
-        $menu .= '<li class="menu-item"><a href="' . get_permalink($page) . '">' . get_the_title($page) . '</a></li>';
+        $menu .= '<li class="menu-item"><a href="' . esc_url(get_permalink($page)) . '">' . esc_html(get_the_title($page)) . '</a></li>';
     }
     $menu .= '</ul>';
-    $menu .= '</' . $args['container'] . '>';
+    $menu .= '</' . $container . '>';
 
     $menu = apply_filters('wputh_default_menu', $menu, $args);
     if ($args['echo']) {
@@ -101,12 +102,12 @@ function wputh_default_menu($args = array()) {
 function wputh_get_menu_items($menu_id, $args = array()) {
     $wputheme_wpubasefilecache = wputheme_get_wpubasefilecache();
 
-    $cache_id = 'wputh_get_menu_items__' . $menu_id . '__' . get_locale();
     $cache_duration = 60;
     if (isset($args['cache_duration'])) {
         $cache_duration = $args['cache_duration'];
         unset($args['cache_duration']);
     }
+    $cache_id = 'wputh_get_menu_items__' . $menu_id . '__' . get_locale() . '__' . md5(serialize($args));
 
     $menu_items = $wputheme_wpubasefilecache->get_cache($cache_id, $cache_duration);
     if (is_array($menu_items)) {
@@ -147,7 +148,7 @@ function wputh_get_menu_items($menu_id, $args = array()) {
                     $attributes .= ' class="' . esc_attr($item_classname) . '"';
                 }
             }
-            $menu_items[] = '<a ' . $attributes . ' href="' . $item->url . '"><span>' . $item->title . '</span></a>';
+            $menu_items[] = '<a ' . $attributes . ' href="' . esc_url($item->url) . '"><span>' . $item->title . '</span></a>';
         }
     }
 
