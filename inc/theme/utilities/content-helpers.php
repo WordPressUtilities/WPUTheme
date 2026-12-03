@@ -329,21 +329,31 @@ if (!function_exists('wputh_paginate')) {
 }
 
 /* ----------------------------------------------------------
-  Allow only specific style values for style attribute
+  Filter style attribute values
 ---------------------------------------------------------- */
 
 /*
-* Filter the content to allow only specific style properties in the style attribute.
+* Filter the style properties of every style attribute in the content.
 * @param string $content The content to filter
-* @param array $allowed_properties An array of allowed style properties (e.g., ['font-size', 'color'])
-* @return string The filtered content with only allowed style properties
+* @param array $args
+*   - unlisted : what to do with properties without rule : 'remove' (default) or 'keep'
+*   - rules : property => true (allowed), false (denied),
+*             array('only' => array('none')) (allowed with these values only),
+*             array('except' => array('flex')) (allowed except with these values)
+* @return string The filtered content
 */
-function wputh_allow_attributes_style_values($content = '', $allowed_properties = array('font-size')) {
+function wputh_filter_attributes_style($content = '', $args = array()) {
+    $args = wp_parse_args($args, array(
+        'unlisted' => 'remove',
+        'rules' => array()
+    ));
 
-    /* Check if allowed styles is an array and not empty */
-    if (!is_array($allowed_properties) || empty($allowed_properties)) {
+    /* Check if rules is an array and not empty */
+    if (!is_array($args['rules']) || empty($args['rules'])) {
         return $content;
     }
+    $rules = array_change_key_case($args['rules'], CASE_LOWER);
+    $keep_unlisted = ($args['unlisted'] === 'keep');
 
     /* Find all style attributes in the content */
     preg_match_all('/\s+style\s*=\s*(?|"([^"]*)"|\'([^\']*)\')/i', $content, $matches);
@@ -355,12 +365,12 @@ function wputh_allow_attributes_style_values($content = '', $allowed_properties 
     foreach ($matches[0] as $i => $match) {
         $valid_style = array();
 
-        /* Split the attribute into properties and values */
-        $styles_parts = explode(';', $matches[1][$i]);
+        /* Split the attribute into declarations */
+        $styles_parts = explode(';', html_entity_decode($matches[1][$i], ENT_QUOTES));
         foreach ($styles_parts as $declaration) {
-            $checked_declaration = wputh_allow_attributes_style_values__get_declaration($declaration, $allowed_properties);
+            $checked_declaration = wputh_filter_attributes_style__check_declaration($declaration, $rules, $keep_unlisted);
             if ($checked_declaration) {
-                $valid_style[] = $declaration;
+                $valid_style[] = $checked_declaration;
             }
         }
 
@@ -376,25 +386,54 @@ function wputh_allow_attributes_style_values($content = '', $allowed_properties 
 }
 
 /*
-* Check if a style declaration is valid based on allowed properties
+* Check if a style declaration is valid based on rules
 * @param string $declaration The style declaration (e.g., "font-size: 16px")
-* @param array $allowed_properties An array of allowed style properties (e.g., ['font-size', 'color'])
+* @param array $rules Rules indexed by lowercase property name
+* @param bool $keep_unlisted Keep properties without rule
 * @return string|false The valid declaration or false if not valid
 */
-function wputh_allow_attributes_style_values__get_declaration($declaration = '', $allowed_properties = array()) {
-    $declaration = trim($declaration);
-    if (empty($declaration)) {
-        return false;
-    }
-    $declaration = explode(':', $declaration);
+function wputh_filter_attributes_style__check_declaration($declaration = '', $rules = array(), $keep_unlisted = false) {
+    $declaration = explode(':', $declaration, 2);
     if (count($declaration) != 2) {
         return false;
     }
-    $prop_name = trim($declaration[0]);
+    $prop_name = strtolower(trim($declaration[0]));
     $prop_value = trim($declaration[1]);
-    if (empty($prop_name) || empty($prop_value) || !in_array($prop_name, $allowed_properties)) {
+    if ($prop_name === '' || $prop_value === '') {
         return false;
     }
-    return $prop_name . ':' . $prop_value;
+    $valid_declaration = $prop_name . ':' . $prop_value;
 
+    if (!isset($rules[$prop_name])) {
+        return $keep_unlisted ? $valid_declaration : false;
+    }
+    $rule = $rules[$prop_name];
+    if (!is_array($rule)) {
+        return $rule ? $valid_declaration : false;
+    }
+
+    /* Compare values without case and !important */
+    $compared_value = strtolower(trim(preg_replace('/!\s*important\s*$/i', '', $prop_value)));
+    if (isset($rule['only']) && !in_array($compared_value, array_map('strtolower', (array) $rule['only']))) {
+        return false;
+    }
+    if (isset($rule['except']) && in_array($compared_value, array_map('strtolower', (array) $rule['except']))) {
+        return false;
+    }
+    return $valid_declaration;
+}
+
+/*
+* Filter the content to allow only specific style properties in the style attribute.
+* @param string $content The content to filter
+* @param array $allowed_properties An array of allowed style properties (e.g., ['font-size', 'color'])
+* @return string The filtered content with only allowed style properties
+*/
+function wputh_allow_attributes_style_values($content = '', $allowed_properties = array('font-size')) {
+    if (!is_array($allowed_properties)) {
+        return $content;
+    }
+    return wputh_filter_attributes_style($content, array(
+        'rules' => array_fill_keys($allowed_properties, true)
+    ));
 }
